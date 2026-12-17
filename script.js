@@ -4,7 +4,7 @@
 // 시작 전에는 가림막으로 경로를 숨깁니다. 시작 후 사다리 전체를 중립색으로 표시합니다.
 // 현재 시작한 참가자 단 한 명의 실제 이동 경로에만 색을 입힙니다.
 // 단일 대각선은 양쪽에서 이용할 수 있는 연결선입니다. X자와 건너뛰기는 없습니다.
-// 다음 참가자를 선택하면 이전 사람의 색칠 경로는 즉시 사라집니다.
+// 다음 참가자를 선택하면 이전 사람의 색칠 경로는 즉시 사라집니다.22
 const COUNT = 10;
 const BASE_COLOR = "#a7b5c4"; // 아무도 선택하지 않았을 때 보이는 사다리 선 색
 const PALETTE = ["#e77793", "#3799d4", "#2cae94", "#a581d6", "#eaa141", "#6675cf", "#ce75b5", "#52aba1", "#e97e60", "#799ddd"];
@@ -83,7 +83,7 @@ function setDestinations(){
 }
 function dimensions(){
   const width=ui.area.clientWidth, height=ui.area.clientHeight;
-  const left=76, right=width-76, top=94, bottom=height-91;
+  const left=76, right=width-76, top=112, bottom=height-111;
   const step=(bottom-top)/(state.stages.length+1);
   return {width,height,left,right,top,bottom,step,
     x:col=>left+(right-left)*col/(COUNT-1),

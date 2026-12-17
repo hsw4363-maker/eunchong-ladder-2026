@@ -18,16 +18,16 @@ button.primary:hover:not(:disabled){background:#e96d5d}
 .ladder-area{position:relative;width:100%;min-width:1080px;height:100%;min-height:0;overflow:hidden;border-radius:17px;border:1px dashed #f1e7d7;background:linear-gradient(180deg,#fffefa,#fcfffd)}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 .name-row,.result-row{pointer-events:none;position:absolute;left:0;right:0;z-index:5}
-.name-row{top:0;height:68px}.result-row{bottom:0;height:70px}
-.name-input{position:absolute;top:9px;transform:translateX(-50%);height:45px;width:clamp(88px,8vw,130px);text-align:center;font:800 14px "Pretendard","Noto Sans KR",system-ui,sans-serif;color:#415f72;background:#fff;border-radius:13px;border:2px solid #d8e8e6;box-shadow:0 5px 12px #54747716;outline:0;padding:0 6px;pointer-events:auto;transition:border-color .13s}
+.name-row{top:0;height:84px}.result-row{bottom:0;height:94px}
+.name-input{position:absolute;top:8px;transform:translateX(-50%);height:61px;width:clamp(86px,8.85vw,162px);text-align:center;font:900 clamp(17px,1.35vw,24px) "Pretendard","Noto Sans KR",system-ui,sans-serif;color:#415f72;background:#fff;border-radius:13px;border:2px solid #d8e8e6;box-shadow:0 5px 12px #54747716;outline:0;padding:0 6px;pointer-events:auto;transition:border-color .13s}
 .name-input::placeholder{color:#a9b8bd;font-weight:650}.name-input:focus,.name-input.selected{border-color:#f38d7a;background:#fff2ed;box-shadow:0 0 0 3px #f6a98a2b}
-.result-chip{position:absolute;top:3px;transform:translateX(-50%);height:55px;min-width:80px;width:clamp(84px,8vw,128px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;padding:4px 5px;border:2px solid #c9ecd9;border-radius:11px;background:#e7f7ed;color:#537b74;line-height:1.2;box-shadow:0 4px 12px #779a8e12}
-.result-chip .num{font-size:13px;font-weight:900}.result-chip .person{display:none;max-width:100%;font-weight:900;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-chip{position:absolute;top:5px;transform:translateX(-50%);height:79px;min-width:85px;width:clamp(86px,8.85vw,162px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:6px 5px;border:2px solid #c9ecd9;border-radius:11px;background:#e7f7ed;color:#537b74;line-height:1.2;box-shadow:0 4px 12px #779a8e12}
+.result-chip .num{font-size:clamp(19px,1.62vw,28px);font-weight:950}.result-chip .person{display:none;max-width:100%;font-weight:900;font-size:clamp(16px,1.27vw,22px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .result-chip.revealed{background:#fff2d6;border-color:#f4d894;color:#8c6a3a}.result-chip.revealed .person{display:block}
 .result-chip.active{background:#64bba6;border-color:#4ea995;color:#fff}.result-chip.active .person{color:#fff}
-.moving-name{position:absolute;z-index:9;left:0;top:0;display:none;align-items:center;justify-content:center;transform:translate(-50%,-50%);max-width:160px;min-width:58px;min-height:36px;padding:7px 14px;border-radius:21px;border:2px solid #fff;box-shadow:0 7px 22px #56647d66;font-size:14px;font-weight:850;white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis;color:#fff;will-change:left,top,transform}
+.moving-name{position:absolute;z-index:9;left:0;top:0;display:none;align-items:center;justify-content:center;transform:translate(-50%,-50%);max-width:240px;min-width:92px;min-height:52px;padding:9px 18px;border-radius:26px;border:3px solid #fff;box-shadow:0 7px 22px #56647d66;font-size:clamp(20px,1.55vw,28px);font-weight:850;white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis;color:#fff;will-change:left,top,transform}
 .moving-name.visible{display:flex}
-.secret-cover{position:absolute;z-index:3;left:10px;right:10px;top:70px;bottom:72px;border-radius:18px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;background:linear-gradient(125deg,#daf7e9 0%,#e6f6fb 45%,#fff0d5 100%);box-shadow:inset 0 0 0 1px #bde3d844;visibility:visible;opacity:1;transition:opacity .38s ease,visibility .38s;pointer-events:none}
+.secret-cover{position:absolute;z-index:3;left:10px;right:10px;top:88px;bottom:96px;border-radius:18px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;background:linear-gradient(125deg,#daf7e9 0%,#e6f6fb 45%,#fff0d5 100%);box-shadow:inset 0 0 0 1px #bde3d844;visibility:visible;opacity:1;transition:opacity .38s ease,visibility .38s;pointer-events:none}
 .secret-cover::before,.secret-cover::after{content:'✦';position:absolute;font-size:43px;color:white;opacity:.75}
 .secret-cover::before{left:12%;top:15%}.secret-cover::after{right:11%;bottom:15%}
 .secret-cover.opened{opacity:0;visibility:hidden}
@@ -42,3 +42,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .name-row,.result-row{z-index:5}
 .moving-name{z-index:9}
 @media(max-width:650px){.cover-card{width:min(490px,90%);padding:22px 14px}.cover-title{font-size:28px}}
+
+/* 행사장 대형 화면용: 10칸 간격 안에서 크기를 조절하되 이름과 번호의 가독성을 높입니다. */
+.name-input, .result-chip{letter-spacing:-.04em}
+.result-chip .num, .result-chip .person{text-shadow:0 1px 0 #ffffff55}

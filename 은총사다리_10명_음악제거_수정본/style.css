@@ -1,0 +1,44 @@
+:root{font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;color:#40546d;background:#fff9ef;font-synthesis:none}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;height:100%}
+body{background:radial-gradient(circle at 3% 7%,#ffebbd 0,transparent 25%),radial-gradient(circle at 96% 8%,#fbe2e8 0,transparent 28%),#fff9ef}
+.app{height:100dvh;min-height:590px;max-width:none;padding:10px 12px 12px;display:flex}
+.game{width:100%;min-height:0;display:flex;flex-direction:column;background:#fff;border:2px solid #f1e8d9;border-radius:23px;box-shadow:0 10px 32px #94785b20;padding:12px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;min-height:46px}
+.game-title{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:19px;letter-spacing:-.045em}
+.star{height:43px;width:43px;background:#ffe8a4;color:#da9234;border-radius:14px;display:grid;place-items:center;font-size:23px}
+.pill{background:#e8f8ed;color:#3f9877;font-size:12px;letter-spacing:0;padding:5px 9px;border-radius:15px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+button{font-family:inherit;cursor:pointer;font-size:13px;font-weight:800;border:1px solid #dfebf7;border-radius:13px;color:#617ca2;background:#edf5ff;padding:10px 13px;white-space:nowrap;transition:background .15s,transform .15s}
+button:hover:not(:disabled){background:#e3effe;transform:translateY(-1px)}button:focus-visible{outline:3px solid #88a8f3;outline-offset:2px}
+button:disabled{cursor:default;opacity:.55;transform:none}
+button.primary{color:#fff;background:#f07869;box-shadow:0 4px 0 #ce6c60;border-color:#f07869;font-size:15px;padding:11px 20px}
+button.primary:hover:not(:disabled){background:#e96d5d}
+.scroll-area{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden}
+.ladder-area{position:relative;width:100%;min-width:1080px;height:100%;min-height:0;overflow:hidden;border-radius:17px;border:1px dashed #f1e7d7;background:linear-gradient(180deg,#fffefa,#fcfffd)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.name-row,.result-row{pointer-events:none;position:absolute;left:0;right:0;z-index:5}
+.name-row{top:0;height:68px}.result-row{bottom:0;height:70px}
+.name-input{position:absolute;top:9px;transform:translateX(-50%);height:45px;width:clamp(88px,8vw,130px);text-align:center;font:800 14px "Pretendard","Noto Sans KR",system-ui,sans-serif;color:#415f72;background:#fff;border-radius:13px;border:2px solid #d8e8e6;box-shadow:0 5px 12px #54747716;outline:0;padding:0 6px;pointer-events:auto;transition:border-color .13s}
+.name-input::placeholder{color:#a9b8bd;font-weight:650}.name-input:focus,.name-input.selected{border-color:#f38d7a;background:#fff2ed;box-shadow:0 0 0 3px #f6a98a2b}
+.result-chip{position:absolute;top:3px;transform:translateX(-50%);height:55px;min-width:80px;width:clamp(84px,8vw,128px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;padding:4px 5px;border:2px solid #c9ecd9;border-radius:11px;background:#e7f7ed;color:#537b74;line-height:1.2;box-shadow:0 4px 12px #779a8e12}
+.result-chip .num{font-size:13px;font-weight:900}.result-chip .person{display:none;max-width:100%;font-weight:900;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-chip.revealed{background:#fff2d6;border-color:#f4d894;color:#8c6a3a}.result-chip.revealed .person{display:block}
+.result-chip.active{background:#64bba6;border-color:#4ea995;color:#fff}.result-chip.active .person{color:#fff}
+.moving-name{position:absolute;z-index:9;left:0;top:0;display:none;align-items:center;justify-content:center;transform:translate(-50%,-50%);max-width:160px;min-width:58px;min-height:36px;padding:7px 14px;border-radius:21px;border:2px solid #fff;box-shadow:0 7px 22px #56647d66;font-size:14px;font-weight:850;white-space:nowrap;pointer-events:none;overflow:hidden;text-overflow:ellipsis;color:#fff;will-change:left,top,transform}
+.moving-name.visible{display:flex}
+.secret-cover{position:absolute;z-index:3;left:10px;right:10px;top:70px;bottom:72px;border-radius:18px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;background:linear-gradient(125deg,#daf7e9 0%,#e6f6fb 45%,#fff0d5 100%);box-shadow:inset 0 0 0 1px #bde3d844;visibility:visible;opacity:1;transition:opacity .38s ease,visibility .38s;pointer-events:none}
+.secret-cover::before,.secret-cover::after{content:'✦';position:absolute;font-size:43px;color:white;opacity:.75}
+.secret-cover::before{left:12%;top:15%}.secret-cover::after{right:11%;bottom:15%}
+.secret-cover.opened{opacity:0;visibility:hidden}
+.cover-card{width:min(550px,85%);padding:30px 18px;background:#fffdf6;border:2px solid white;border-radius:25px;text-align:center;box-shadow:0 15px 40px #6f9a9540;transform:rotate(-.7deg)}
+.cover-tiny{display:inline-block;color:#479381;background:#e1f8ef;padding:7px 15px;border-radius:20px;font-size:12px;font-weight:800}.gift{font-size:37px;margin:10px 0 5px}.cover-title{font-size:clamp(28px,4vw,41px);font-weight:950;letter-spacing:-.06em;color:#37556e}.cover-description{font-size:13px;line-height:1.8;color:#87949f;margin-top:10px}
+.sr-only{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1160px){.toolbar{justify-content:center}.actions{justify-content:center}.app{padding:8px}.game{padding:8px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* 시작 전 경로를 완전히 가리고, 이름칸과 결과 번호는 가림막 밖에 둡니다. */
+.secret-cover{pointer-events:none;z-index:3}
+.name-row,.result-row{z-index:5}
+.moving-name{z-index:9}
+@media(max-width:650px){.cover-card{width:min(490px,90%);padding:22px 14px}.cover-title{font-size:28px}}

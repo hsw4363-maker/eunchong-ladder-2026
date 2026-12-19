@@ -1,5 +1,5 @@
 :root{font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;color:#40546d;background:#fff9ef;font-synthesis:none}
-*{box-sizing:border-box} /* 22 */
+*{box-sizing:border-box} 
 html,body{margin:0;min-height:100%;height:100%}
 body{background:radial-gradient(circle at 3% 7%,#ffebbd 0,transparent 25%),radial-gradient(circle at 96% 8%,#fbe2e8 0,transparent 28%),#fff9ef}
 .app{height:100dvh;min-height:590px;max-width:none;padding:10px 12px 12px;display:flex}
@@ -37,12 +37,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:1160px){.toolbar{justify-content:center}.actions{justify-content:center}.app{padding:8px}.game{padding:8px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 
-/* 시작 전 경로를 완전히 가리고, 이름칸과 결과 번호는 가림막 밖에 둡니다. */
+
 .secret-cover{pointer-events:none;z-index:3}
 .name-row,.result-row{z-index:5}
 .moving-name{z-index:9}
 @media(max-width:650px){.cover-card{width:min(490px,90%);padding:22px 14px}.cover-title{font-size:28px}}
 
-/* 행사장 대형 화면용: 10칸 간격 안에서 크기를 조절하되 이름과 번호의 가독성을 높입니다. */
+
 .name-input, .result-chip{letter-spacing:-.04em}
 .result-chip .num, .result-chip .person{text-shadow:0 1px 0 #ffffff55}

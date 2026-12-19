@@ -1,12 +1,7 @@
 "use strict";
 
-// 행운의 사다리 · 최대 10명. 등록 명단이나 고정 도착 번호는 없습니다.
-// 시작 전에는 가림막으로 경로를 숨깁니다. 시작 후 사다리 전체를 중립색으로 표시합니다.
-// 현재 시작한 참가자 단 한 명의 실제 이동 경로에만 색을 입힙니다.
-// 단일 대각선은 양쪽에서 이용할 수 있는 연결선입니다. X자와 건너뛰기는 없습니다.
-// 다음 참가자를 선택하면 이전 사람의 색칠 경로는 즉시 사라집니다.
 const COUNT = 10;
-const BASE_COLOR = "#a7b5c4"; // 아무도 선택하지 않았을 때 보이는 사다리 선 색
+const BASE_COLOR = "#a7b5c4";
 const PALETTE = ["#e77793", "#3799d4", "#2cae94", "#a581d6", "#eaa141", "#6675cf", "#ce75b5", "#52aba1", "#e97e60", "#799ddd"];
 const $ = id => document.getElementById(id);
 const ui = {
@@ -29,8 +24,7 @@ function shuffled(array){
 }
 
 function createStages(){
-  // 기존 평균 약 26개 연결선 → 약 52~55개 연결선으로 2배 복잡하게 생성합니다.
-  // 한 높이에서 두 선이 서로 닿거나 교차하지 않으며, X자 대각선도 만들지 않습니다.
+ 
   const stageCount=rand(38,40);
   const gaps=COUNT-1;
   const usage=Array(gaps).fill(0);
@@ -38,11 +32,11 @@ function createStages(){
   const diagonalRows=new Set();
   for(let row=2;row<stageCount;row+=4) diagonalRows.add(row);
   const horizontalRows=Array.from({length:stageCount},(_,i)=>i).filter(i=>!diagonalRows.has(i));
-  // 13~15개 높이에는 서로 겹치지 않는 두 번째 가로선을 추가합니다.
+  
   const extraRows=new Set(shuffled(horizontalRows).slice(0,rand(13,15)));
   let previousGaps=[];
   function choose(candidates){
-    // 연결이 적은 간격을 우선하여 화면 한쪽에만 선이 몰리는 것을 방지합니다.
+    
     const score=gap=>usage[gap]+(previousGaps.includes(gap)?0.6:0);
     const minimum=Math.min(...candidates.map(score));
     const choices=candidates.filter(gap=>score(gap)===minimum);
@@ -54,7 +48,7 @@ function createStages(){
     const pairs=[[first,first+1]];
     usage[first]++;
     if(kind==="horizontal" && extraRows.has(i)){
-      // 반드시 한 칸 이상의 세로선을 띄워 독립적인 연결만 같은 높이에 배치합니다.
+      
       const candidates=Array.from({length:gaps},(_,gap)=>gap).filter(gap=>Math.abs(gap-first)>=2);
       const second=choose(candidates);
       pairs.push([second,second+1]);
@@ -92,20 +86,20 @@ function line(ctx,a,b,color,size=3,dash=[]){
   ctx.lineWidth=size;ctx.strokeStyle=color;ctx.stroke();ctx.setLineDash([]);
 }
 function segmentPoint(s,t){
-  // 끊어짐·점프·순간이동 없이 모든 이동은 보이는 실선 위에서만 일어납니다.
+ 
   return {x:s.a.x+(s.b.x-s.a.x)*t,y:s.a.y+(s.b.y-s.a.y)*t};
 }
 function drawConnector(ctx,from,to,kind,color,size,progress=1){
   if(progress>0)line(ctx,from,segmentPoint({a:from,b:to},progress),color,size);
 }
-// 대각선은 한 선만 존재합니다. 양 끝에 접속하는 세로줄의 높이만 다릅니다.
+
 function diagonalEndY(stage,col,pair,y,span){
   const left=pair[0];
   const isLeft=col===left;
   return y+((isLeft ? -stage.slope : stage.slope)*span);
 }
 function drawBase(ctx,g){
-  // 10개의 세로줄은 항상 끊기지 않고 회색으로 표시됩니다.
+  
   for(let col=0;col<COUNT;col++){
     const x=g.x(col);
     line(ctx,{x,y:g.top},{x,y:g.bottom},BASE_COLOR,3.5);
@@ -117,7 +111,7 @@ function drawBase(ctx,g){
       if(stage.kind==="horizontal"){
         line(ctx,{x:g.x(a),y},{x:g.x(b),y},BASE_COLOR,3.3);
       }else{
-        // 단일 대각선 하나만 그립니다. 반대편 선은 그리지 않습니다.
+        
         line(ctx,
           {x:g.x(a),y:diagonalEndY(stage,a,pair,y,span)},
           {x:g.x(b),y:diagonalEndY(stage,b,pair,y,span)},
@@ -144,8 +138,7 @@ function makeRoute(start,g=dimensions()){
     }else{
       const pair=stage.pairs.find(([a,b])=>a===col||b===col);
       if(!pair)throw new Error("대각선 경로를 찾지 못했습니다.");
-      // 두 출발 칸 모두 똑같은 단일 대각선을 양방향으로 사용합니다.
-      // 방향에 따라 대각선 위에서 잠깐 위로 진행할 수 있습니다.
+     
       append({x:g.x(col),y:diagonalEndY(stage,col,pair,y,g.span)});
       append({x:g.x(dest),y:diagonalEndY(stage,dest,pair,y,g.span)},"diagonal");
     }
@@ -168,9 +161,9 @@ function canvasContext(){
 function draw(){
   const drawing=canvasContext();if(!drawing)return;
   const {ctx,g}=drawing;
-  // 기본 사다리는 게임 내내 동일한 중립색으로 보입니다.
+  
   drawBase(ctx,g);
-  // 선택하고 실제로 출발시킨 단 한 사람의 경로만 덧칠합니다.
+ 
   if(state.current && !state.showAll){
     const r=state.current,color=PALETTE[r.start];
     let distance=r.total*r.progress;
